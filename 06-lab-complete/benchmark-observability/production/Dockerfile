@@ -26,6 +26,9 @@ RUN chown -R agent:agent /app
 USER agent
 
 ENV PATH=/home/agent/.local/bin:$PATH
+# Packages được pip cài bằng --user ở builder (user root) rồi copy sang /home/agent/.local;
+# user non-root "agent" chỉ tìm thấy chúng khi PYTHONUSERBASE trỏ đúng thư mục này.
+ENV PYTHONUSERBASE=/home/agent/.local
 ENV PYTHONPATH=/app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
