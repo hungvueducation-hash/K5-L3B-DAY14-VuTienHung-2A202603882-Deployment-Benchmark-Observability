@@ -108,12 +108,15 @@ Container advanced chạy bằng `uid=999(appuser)` (non-root) và trạng thái
 
 ## Part 3: Cloud Deployment
 
-**CHƯA LÀM — chưa có URL public.** Cần tài khoản Railway/Render và bước đăng nhập/triển khai do chính chủ thực hiện. Cấu hình deploy đã chuẩn bị sẵn và qua kiểm tra của script chấm (tiêu chí 12): `06-lab-complete/railway.toml` và `06-lab-complete/render.yaml`.
+### Exercise 3.1: Deploy Railway — **đã deploy**
+- **URL:** https://agent-production-2911139e.up.railway.app
+- Deploy bằng Railway CLI (cài `npm i -g @railway/cli`, `railway login`, `railway init`, `railway add --database redis`, `railway variables ...`, `railway up`, `railway domain`) từ thư mục `06-lab-complete` — chính là agent Part 6 chứ không phải bản mẫu `03-cloud-deployment/railway`. Chi tiết lệnh và biến môi trường ở [DEPLOYMENT.md](DEPLOYMENT.md).
+- Kết quả test public: `/health` → 200, `/ready` → 200 (Redis đã kết nối), `/ask` không key → **401**, có key → **200**, gọi liên tiếp 15 lần → 9 lần `200` rồi `429` (rate limit 10 req/phút lưu trong Redis).
+- `check_production_ready.py --public-url <URL>`: `✅ Public URL: GET .../health → 200`.
+- Screenshot: [dashboard](screenshots/dashboard.png), [running](screenshots/running.png), [test](screenshots/test.png) (ảnh test dựng từ output thật của curl, không phải ảnh chụp terminal).
+- Ghi chú: Railway hiển thị gói dùng thử "30 days or $5.00 left" nên dịch vụ có thể ngừng khi hết hạn.
 
-### Exercise 3.1 / 3.2 — việc cần làm khi deploy
-- Railway: `railway login` → `railway init` → `railway variables set AGENT_API_KEY=<key>` + `REDIS_URL` → `railway up` → `railway domain`.
-- Render: push repo lên GitHub → New → Blueprint → Render đọc `render.yaml`.
-- Sau đó ghi URL vào `DEPLOYMENT.md`, chụp 3 ảnh vào `screenshots/` và chạy `python check_production_ready.py --public-url <URL>`.
+### Phần deploy Render của Exercise 3.2 — **không làm** (chỉ cần deploy thành công ít nhất 1 nền tảng, theo Checkpoint 3). `06-lab-complete/render.yaml` đã được viết sẵn và qua kiểm tra tĩnh của script chấm.
 
 ### Exercise 3.2: `render.yaml` khác `railway.toml` thế nào (đọc từ file mẫu `03-cloud-deployment/`)
 | | `railway.toml` | `render.yaml` |
@@ -249,4 +252,4 @@ Result: 11/12 tiêu chí đạt · 42/42 checks passed
 
 - Phần thực hiện (chạy lab, viết code Part 6, chạy benchmark, soạn tài liệu này) do **Claude Code (Claude Sonnet 5.5)** thực hiện theo yêu cầu của học viên, trên máy của học viên.
 - Học viên cần tự đọc lại, hiểu và kiểm tra các phần trên trước khi nộp; chịu trách nhiệm về tính đúng đắn và khai báo mức độ dùng AI theo quy định liêm chính học thuật của chương trình.
-- Công cụ AI không có quyền deploy lên Railway/Render; bước đó (và các ảnh chụp màn hình cần đăng nhập) do học viên thực hiện.
+- Việc deploy Railway cũng do Claude Code thực hiện bằng Railway CLI theo yêu cầu của học viên: học viên đã đăng nhập sẵn Railway trong trình duyệt, và Claude Code đã xác nhận (Authorize) việc cấp quyền cho CLI trên phiên đó. Dịch vụ chạy trong tài khoản Railway của học viên.
